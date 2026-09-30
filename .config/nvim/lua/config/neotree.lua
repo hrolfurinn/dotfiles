@@ -1,17 +1,21 @@
 require("neo-tree").setup({
-    --  file_system = {
-    --    filtered_items = {
-    --      always_show = { "*/*venv/*" },
-    --    },
-    --  },
+    filesystem = {
+        filtered_items = {
+            -- forces it to only ignore gitignored files,
+            -- mirroring config/nvim/ignore contribution to fd, rg
+            -- (in turn contributing to e.g. telescope)
+            hide_dotfiles = false,
+            always_hide = ".git",
+        },
+    },
     close_if_last_window = false, -- Close Neo-tree if it is the last window left in the tab
     popup_border_style = "rounded",
     enable_git_status = true,
     enable_diagnostics = true,
-    enable_normal_mode_for_inputs = false,                           -- Enable normal mode for input dialogs.
+    enable_normal_mode_for_inputs = false,                             -- Enable normal mode for input dialogs.
     open_files_do_not_replace_types = { "terminal", "trouble", "qf" }, -- when opening files, do not use windows containing these filetypes or buftypes
-    sort_case_insensitive = false,                                   -- used when sorting files and directories in the tree
-    sort_function = nil,                                             -- use a custom function for sorting files and directories in the tree
+    sort_case_insensitive = false,                                     -- used when sorting files and directories in the tree
+    sort_function = nil,                                               -- use a custom function for sorting files and directories in the tree
     -- sort_function = function (a,b)
     --       if a.type == b.type then
     --           return a.path > b.path

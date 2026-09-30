@@ -1,3 +1,9 @@
+# Inside git repos, let rg/fd/telescope see hidden files...
+!.*
+# ...except git's own directory
+.git
+# (existing global ignores stay below this line)
+
 .DS_Store
 # Jupyter notebook IDE
 .virtual_documents
