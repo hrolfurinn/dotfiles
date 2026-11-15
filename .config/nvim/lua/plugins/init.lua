@@ -1,3 +1,8 @@
+-- TODO: Nov2026: Migrate to new native plugin manager(?)
+-- which I believe is an improvement in every way.
+-- Although, it might not lazily load, which might impact
+-- performance
+
 -- "bootstrapping" lazy.nvim from https://github.com/folke/lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -133,4 +138,10 @@ require("lazy").setup({
             vim.g.vimtex_compiler_latexmk = { aux_dir = build_dir, out_dir = build_dir }
             -- vim.g.vimtex_view_zathura_use_synctex = 0  -- if D-Bus won't cooperate
         end
-    } })
+    }, {
+    -- Wrap text in parentheses etc.
+    -- NOTE: I should have installed Tim Pope's stuff
+    -- a long time ago and `fugitive` is next up.
+    "tpope/vim-surround"
+},
+})
