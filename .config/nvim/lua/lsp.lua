@@ -76,6 +76,18 @@ lsp_overrides = {
             end,
         },
     },
+
+    tinymist = {
+        settings = {
+            formatterMode = "typstyle",
+            exportPdf = "onType",
+            semanticTokens = "disable",
+            compileStatus = "enable",
+        },
+        handlers = {
+            ["tinymist/compileStatus"] = require("tinymist_status").on_compile_status,
+        },
+    },
     -- Ensure that dynamicRegistration is enabled! This allows the LS to take into account actions like the
     -- Create Unresolved File code action, resolving completions for unindexed code blocks, ...
     -- source: https://github.com/Feel-ix-343/markdown-oxide/blob/6dcf444da28b7c9564988e4d6bbf29cdf9bd5778/docs/Markdown%20Oxide%20Docs/README.md?plain=1#L85
@@ -88,7 +100,8 @@ lsp_overrides = {
     }
 }
 
-lsp_servers = { 'pylsp', 'lua_ls', 'rust_analyzer', 'ts_ls', 'bashls', 'eslint', 'ruff', 'texlab', 'markdown_oxide', 'tinymist' }
+lsp_servers = { 'pylsp', 'lua_ls', 'rust_analyzer', 'ts_ls', 'bashls', 'eslint', 'ruff', 'texlab', 'markdown_oxide',
+    'tinymist' }
 
 for _, server_name in ipairs(lsp_servers) do
     vim.lsp.config(server_name, make_config(lsp_overrides[server_name]))
@@ -114,8 +127,8 @@ require('mason-lspconfig').setup({
 
 vim.diagnostic.config({
     virtual_text = true, -- show inline errors
-    signs = true,      -- show signs in the gutter
-    underline = true,  -- underline errors
+    signs = true,        -- show signs in the gutter
+    underline = true,    -- underline errors
     update_in_insert = false,
 })
 
