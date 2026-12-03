@@ -23,7 +23,7 @@ require('lualine').setup {
         lualine_c = { 'filename' },
         lualine_x = {
             {
-                require("tinymist_status").component,
+                require("config.tinymist").statusline,
                 cond = function() return vim.bo.filetype == "typst" end,
             },
             'encoding', 'fileformat', 'filetype',

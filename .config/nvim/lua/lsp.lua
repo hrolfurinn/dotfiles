@@ -77,17 +77,8 @@ lsp_overrides = {
         },
     },
 
-    tinymist = {
-        settings = {
-            formatterMode = "typstyle",
-            exportPdf = "onType",
-            semanticTokens = "disable",
-            compileStatus = "enable",
-        },
-        handlers = {
-            ["tinymist/compileStatus"] = require("tinymist_status").on_compile_status,
-        },
-    },
+    tinymist = require("config.tinymist").lsp_config,
+
     -- Ensure that dynamicRegistration is enabled! This allows the LS to take into account actions like the
     -- Create Unresolved File code action, resolving completions for unindexed code blocks, ...
     -- source: https://github.com/Feel-ix-343/markdown-oxide/blob/6dcf444da28b7c9564988e4d6bbf29cdf9bd5778/docs/Markdown%20Oxide%20Docs/README.md?plain=1#L85
